@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Record Collection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Record Collection</h1>
+            <div class="header-controls">
+                <input type="text" id="searchInput" placeholder="Search by artist, album, or genre..." class="search-input">
+                <button id="addRecordBtn" class="btn btn-primary">Add New Record</button>
+            </div>
+        </header>
+
+        <main>
+            <div id="recordsGrid" class="records-grid">
+                <!-- Records will be loaded here -->
+            </div>
+        </main>
+
+        <!-- Record Modal -->
+        <div id="recordModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalTitle">Add New Record</h2>
+                <form id="recordForm">
+                    <input type="hidden" id="recordId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="artist">Artist *</label>
+                            <input type="text" id="artist" name="artist" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="albumTitle">Album Title *</label>
+                            <input type="text" id="albumTitle" name="album_title" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="releaseYear">Release Year</label>
+                            <input type="number" id="releaseYear" name="release_year" min="1900" max="2099">
+                        </div>
+                        <div class="form-group">
+                            <label for="genre">Genre</label>
+                            <input type="text" id="genre" name="genre">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="format">Format</label>
+                            <select id="format" name="format">
+                                <option value="">Select Format</option>
+                                <option value="Vinyl LP">Vinyl LP</option>
+                                <option value="Vinyl 45">Vinyl 45</option>
+                                <option value="CD">CD</option>
+                                <option value="Cassette">Cassette</option>
+                                <option value="Digital">Digital</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="condition">Condition</label>
+                            <select id="condition" name="condition">
+                                <option value="">Select Condition</option>
+                                <option value="Mint">Mint (M)</option>
+                                <option value="Near Mint">Near Mint (NM)</option>
+                                <option value="Very Good Plus">Very Good Plus (VG+)</option>
+                                <option value="Very Good">Very Good (VG)</option>
+                                <option value="Good Plus">Good Plus (G+)</option>
+                                <option value="Good">Good (G)</option>
+                                <option value="Fair">Fair (F)</option>
+                                <option value="Poor">Poor (P)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="catalogNumber">Catalog Number</label>
+                            <input type="text" id="catalogNumber" name="catalog_number">
+                        </div>
+                        <div class="form-group">
+                            <label for="purchasePrice">Purchase Price</label>
+                            <input type="number" id="purchasePrice" name="purchase_price" step="0.01" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="purchaseDate">Purchase Date</label>
+                            <input type="date" id="purchaseDate" name="purchase_date">
+                        </div>
+                        <div class="form-group">
+                            <label for="albumArtUrl">Album Art URL</label>
+                            <input type="url" id="albumArtUrl" name="album_art_url" placeholder="Leave blank to auto-fetch">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Save Record</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Record Details Modal -->
+        <div id="recordDetailsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeDetailsModal()">&times;</span>
+                <div id="recordDetails">
+                    <!-- Details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
